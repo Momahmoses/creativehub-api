@@ -1,0 +1,11 @@
+'use strict';
+const router = require('express').Router();
+const { authenticate } = require('../middleware/auth.middleware');
+const { uploadAsset, updateAsset, deleteAsset, addComment, getComments, resolveComment } = require('../controllers/asset.controller');
+router.post('/', authenticate, uploadAsset);
+router.patch('/:assetId', authenticate, updateAsset);
+router.delete('/:assetId', authenticate, deleteAsset);
+router.get('/:assetId/comments', authenticate, getComments);
+router.post('/:assetId/comments', authenticate, addComment);
+router.patch('/:assetId/comments/:commentId/resolve', authenticate, resolveComment);
+module.exports = router;

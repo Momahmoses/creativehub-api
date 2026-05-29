@@ -1,0 +1,13 @@
+'use strict';
+const router = require('express').Router();
+const { authenticate, optionalAuth } = require('../middleware/auth.middleware');
+const { createProject, getProject, listProjects, updateProject, addCollaborator, publishProject } = require('../controllers/project.controller');
+const { getProjectAssets } = require('../controllers/asset.controller');
+router.get('/', authenticate, listProjects);
+router.post('/', authenticate, createProject);
+router.get('/:projectId', optionalAuth, getProject);
+router.patch('/:projectId', authenticate, updateProject);
+router.post('/:projectId/collaborators', authenticate, addCollaborator);
+router.post('/:projectId/publish', authenticate, publishProject);
+router.get('/:projectId/assets', optionalAuth, getProjectAssets);
+module.exports = router;
